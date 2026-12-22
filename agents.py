@@ -8,9 +8,9 @@ from . import cloud,area_limits
 FREE_CHECKOUT='https://buy.polar.sh/polar_cl_6lENnARL7m4Jj4cdS5qKXr6MeZYXTYawQbt3C3J31GB'
 PLANS_URL='https://linkgeo.netlify.app/ai-designer/#plans'
 PLAN_CARDS=(
- ('Free','€0 / month','1 image · 2K · up to 1 ha','3 AI Catalog tasks · 3 manual imports'),
- ('Pro','€15 / month','50 images · 2K · up to 25 ha','200 AI Catalog tasks · 50 manual imports'),
- ('Pro Plus','€23 / month','100 images · 2K or 4K · up to 25 ha','400 AI Catalog tasks · 100 manual imports'),
+ ('Free','1 image · 2K · up to 1 ha','3 AI Catalog tasks · 3 manual imports'),
+ ('Pro','50 images · 2K · up to 25 ha','200 AI Catalog tasks · 50 manual imports'),
+ ('Pro Plus','100 images · 2K or 4K · up to 25 ha','400 AI Catalog tasks · 100 manual imports'),
 )
 
 def open_link(url):
@@ -22,7 +22,7 @@ def add_plan_options(p,layout):
     heading.setStyleSheet('font-size:16px;color:#214737;')
     layout.addWidget(heading)
     p.plan_cards=[]
-    for name,price,images,catalog in PLAN_CARDS:
+    for name,images,catalog in PLAN_CARDS:
         card=QFrame()
         card.setObjectName('designerPlan')
         card.setStyleSheet('QFrame#designerPlan{background:#ffffff;border:1px solid #d5e5dc;border-radius:10px;}')
@@ -32,9 +32,7 @@ def add_plan_options(p,layout):
         row=QHBoxLayout()
         label=QLabel('<b>'+name+'</b>')
         label.setStyleSheet('font-size:14px;color:#154934;')
-        price_label=QLabel(price)
-        price_label.setStyleSheet('font-size:13px;font-weight:600;color:#2b654d;')
-        row.addWidget(label);row.addStretch();row.addWidget(price_label)
+        row.addWidget(label);row.addStretch()
         column.addLayout(row)
         for text in (images,catalog):
             line=QLabel(text);line.setWordWrap(True)
@@ -42,7 +40,7 @@ def add_plan_options(p,layout):
             column.addWidget(line)
         layout.addWidget(card)
         p.plan_cards.append(card)
-    note=QLabel('All plans include Review, Before / After, Edit Design and Motion for generated designs. Monthly allowances reset each month. Annual Pro Plus: €250/year on LinkGeo.')
+    note=QLabel('All plans include Review, Before / After, Edit Design and Motion for generated designs. Monthly allowances reset each month.')
     note.setWordWrap(True)
     note.setStyleSheet('font-size:12px;color:#496256;')
     layout.addWidget(note)
